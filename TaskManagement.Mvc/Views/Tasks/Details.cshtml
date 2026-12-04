@@ -1,0 +1,14 @@
+@model TaskManagement.Mvc.Models.TaskViewModel
+@{
+	ViewData["Title"] = "Task details";
+}
+<h1>Task details</h1>
+<dl class="row">
+	<dt class="col-sm-3">Title</dt><dd class="col-sm-9">@Model.Title</dd>
+	<dt class="col-sm-3">Description</dt><dd class="col-sm-9">@(Model.Description ?? "—")</dd>
+	<dt class="col-sm-3">Status</dt><dd class="col-sm-9">@(Model.IsCompleted ? "Completed" : "Incomplete")</dd>
+	<dt class="col-sm-3">Created</dt><dd class="col-sm-9">@Model.CreatedAt.ToString("g")</dd>
+	<dt class="col-sm-3">Due date</dt><dd class="col-sm-9">@(Model.DueDate?.ToString("d") ?? "—")</dd>
+</dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back to tasks</a>

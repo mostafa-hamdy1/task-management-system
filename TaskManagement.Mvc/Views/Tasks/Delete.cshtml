@@ -1,0 +1,11 @@
+@model TaskManagement.Mvc.Models.TaskViewModel
+@{
+	ViewData["Title"] = "Delete task";
+}
+<h1>Delete task</h1>
+<div class="alert alert-warning">Are you sure you want to delete <strong>@Model.Title</strong>?</div>
+<form asp-action="Delete" method="post">
+	<input asp-for="Id" type="hidden" />
+	<button type="submit" class="btn btn-danger">Delete</button>
+	<a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
